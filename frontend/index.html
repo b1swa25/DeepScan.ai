@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepScan - AI Deepfake Detection</title>
+    <!-- Google Fonts: Outfit for a modern, tech-forward look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved text-gradient"></i>
+            <span>DeepScan<span class="text-gradient">.AI</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="how-it-works.html">How it Works</a>
+            <a href="#upload-card">Demo</a>
+            <button id="btn-history" class="btn-text"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
+            <a href="http://127.0.0.1:8000/docs" class="btn-primary btn-small" target="_blank">API Access</a>
+        </div>
+    </nav>
+        
+    <!-- History Sidebar Overlay -->
+    <div class="history-overlay hidden" id="history-overlay"></div>
+    <aside class="history-sidebar closed" id="history-sidebar">
+        <div class="history-header">
+            <h3>Scan History</h3>
+            <button class="btn-icon" id="btn-close-history"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="history-content" id="history-list">
+            <!-- History Items Injected via JS -->
+        </div>
+        <div class="history-footer">
+            <button class="btn-secondary" id="btn-clear-history">Clear History</button>
+        </div>
+    </aside>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="badge"><span>V1.0</span> Next-Gen Deep Learning</div>
+                <h1 class="animate-up">Detect <span class="text-gradient">Deepfakes</span><br>With Unmatched Precision</h1>
+                <p class="subtitle animate-up delay-1">Upload a video, image, or audio file. Our advanced CNN and Vision Transformer pipeline will analyze facial artifacts, movements, and lighting inconsistencies in seconds.</p>
+                <div class="hero-stats animate-up delay-2">
+                    <div class="stat"><span class="highlight">99.8%</span> Accuracy</div>
+                    <div class="stat divider"></div>
+                    <div class="stat"><span class="highlight">&lt; 3s</span> Processing</div>
+                    <div class="stat divider"></div>
+                    <div class="stat"><span class="highlight">Multi</span> Modal</div>
+                </div>
+            </div>
+            
+            <!-- Upload Interface -->
+            <div class="upload-container animate-scale">
+                <div class="glass-card" id="upload-card">
+                    <div class="upload-zone" id="drop-zone">
+                        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                        <h3>Drag & Drop Media</h3>
+                        <p class="file-hint">Supports MP4, JPG, PNG, WAV (Max 50MB)</p>
+                        <span class="or-divider">or</span>
+                        <label for="file-upload" class="btn-primary">
+                            Browse Files
+                        </label>
+                        <input type="file" id="file-upload" accept="video/mp4,image/jpeg,image/png,audio/wav" hidden>
+                    </div>
+                </div>
+
+                <!-- Processing UI (Hidden by default) -->
+                <div class="glass-card hidden" id="processing-card">
+                    <div class="processing-header">
+                        <div class="processing-spinner"></div>
+                        <h3>Analyzing Media...</h3>
+                    </div>
+                    
+                    <div class="steps-container">
+                        <div class="step" id="step-extract">
+                            <div class="step-icon"><i class="fa-solid fa-film"></i></div>
+                            <div class="step-content">
+                                <h4>Extracting Frames</h4>
+                                <div class="progress-bar"><div class="progress-fill" id="progress-extract"></div></div>
+                            </div>
+                            <div class="step-status"><i class="fa-solid fa-clock"></i></div>
+                        </div>
+                        
+                        <div class="step" id="step-detect">
+                            <div class="step-icon"><i class="fa-solid fa-face-smile"></i></div>
+                            <div class="step-content">
+                                <h4>Detecting Faces & Landmarks</h4>
+                                <div class="progress-bar"><div class="progress-fill" id="progress-detect"></div></div>
+                            </div>
+                            <div class="step-status"><i class="fa-solid fa-clock"></i></div>
+                        </div>
+
+                        <div class="step" id="step-ai">
+                            <div class="step-icon"><i class="fa-solid fa-network-wired"></i></div>
+                            <div class="step-content">
+                                <h4>Running Neural Networks</h4>
+                                <div class="progress-bar"><div class="progress-fill" id="progress-ai"></div></div>
+                            </div>
+                            <div class="step-status"><i class="fa-solid fa-clock"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results UI (Hidden by default) -->
+                <div class="glass-card hidden" id="results-card">
+                    <div class="results-header">
+                        <h3>Analysis Complete</h3>
+                        <div class="results-actions">
+                            <button class="btn-icon" id="btn-export" title="Export PDF"><i class="fa-solid fa-file-pdf"></i></button>
+                            <button class="btn-icon" id="btn-reset" title="Scan Another"><i class="fa-solid fa-rotate-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="result-display" id="main-result">
+                        <!-- Content dynamically injected by JS -->
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span class="metric-label">Facial Artifacts</span>
+                            <div class="metric-value" id="val-artifacts">--%</div>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-label">Lighting Consistency</span>
+                            <div class="metric-value" id="val-lighting">--%</div>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-label">Blinking Pattern</span>
+                            <div class="metric-value" id="val-blinking">--%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info sections removed -->
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

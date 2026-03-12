@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+transformers
+torch
+Pillow
+opencv-python-headless
+tf-keras
+websockets
+librosa
+soundfile
+matplotlib

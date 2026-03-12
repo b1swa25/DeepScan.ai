@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  # The Python FastAPI AI Backend
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: deepscan_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/temp_uploads:/app/temp_uploads
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  # A lightweight Nginx container to serve the Frontend HTML/JS/CSS
+  frontend:
+    image: nginx:alpine
+    container_name: deepscan_frontend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+    restart: unless-stopped
+    depends_on:
+      - backend

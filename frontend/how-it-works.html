@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How it Works - DeepScan AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved text-gradient"></i>
+            <a href="index.html" style="text-decoration: none; color: inherit;"><span>DeepScan<span class="text-gradient">.AI</span></span></a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#upload-card">Demo</a>
+            <a href="http://127.0.0.1:8000/docs" class="btn-primary btn-small" target="_blank">API Access</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="info-section">
+            <h1 class="animate-up">Our <span class="text-gradient">Core</span> Architecture</h1>
+            <p class="section-subtitle animate-up delay-1" style="max-width: 800px; margin: 0 auto 2rem;">A multi-layered neural pipeline designed for ultimate precision in detecting digital synthesis.</p>
+            
+            <!-- Technical Flow Sketch -->
+            <div class="architecture-diagram-container animate-scale delay-2" style="margin-bottom: 6rem;">
+                <h3 style="margin-bottom: 2rem; color: var(--accent-secondary); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">Technical Flow Sketch</h3>
+                <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 24px; border: 1px solid var(--card-border);">
+                    <img src="assets/flow-sketch.png" alt="DeepScan Technical Flow Sketch" style="max-width: 100%; filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.3));">
+                </div>
+            </div>
+
+            <h3 class="animate-up delay-1" style="margin-bottom: 3rem; color: var(--accent-secondary); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">Layer-by-Layer Breakdown</h3>
+            <div class="layers-container">
+                <!-- Layer 1 -->
+                <div class="layer-item animate-up">
+                    <div class="layer-number">01</div>
+                    <div class="layer-content-wrapper">
+                        <div class="layer-header">
+                            <i class="fa-solid fa-desktop layer-icon"></i>
+                            <h3>Layer 1: Frontend (Presentation)</h3>
+                        </div>
+                        <p><strong>Technologies:</strong> Vanilla HTML5, CSS3 (Modern Glassmorphism), and Plain JavaScript.</p>
+                        <p><strong>Role:</strong> Handles file uploads, renders the "Geometric Matrix" of image slices, and provides real-time progress updates via WebSockets.</p>
+                        <div class="tech-tags">
+                            <span>HTML5</span><span>CSS3</span><span>JS</span><span>WebSockets</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layer 2 -->
+                <div class="layer-item animate-up delay-1">
+                    <div class="layer-number">02</div>
+                    <div class="layer-content-wrapper">
+                        <div class="layer-header">
+                            <i class="fa-solid fa-server layer-icon"></i>
+                            <h3>Layer 2: API & Orchestration (Backend)</h3>
+                        </div>
+                        <p><strong>Technology:</strong> FastAPI (Python).</p>
+                        <p><strong>Role:</strong> Manages file storage, WebSocket connections, and coordinates the AI pipeline. It handles both Image and Audio/Video streams.</p>
+                        <div class="tech-tags">
+                            <span>Python</span><span>FastAPI</span><span>AsyncIO</span><span>Uvicorn</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layer 3 -->
+                <div class="layer-item animate-up delay-2">
+                    <div class="layer-number">03</div>
+                    <div class="layer-content-wrapper">
+                        <div class="layer-header">
+                            <i class="fa-solid fa-microscope layer-icon"></i>
+                            <h3>Layer 3: Pre-Processing (Computer Vision)</h3>
+                        </div>
+                        <p><strong>Module:</strong> OpenCV (Haar Cascades).</p>
+                        <p><strong>Role:</strong> Locates the primary human subject (Face Detection). If no face is found, it falls back to geometric quadrant slicing.</p>
+                        <p><strong>Module:</strong> Pillow (PIL).</p>
+                        <p><strong>Role:</strong> Handles crop resizing (224x224) and image buffer management for the AI model.</p>
+                        <div class="tech-tags">
+                            <span>OpenCV</span><span>Haar Cascades</span><span>Pillow</span><span>NumPy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layer 4 -->
+                <div class="layer-item animate-up delay-1">
+                    <div class="layer-number">04</div>
+                    <div class="layer-content-wrapper">
+                        <div class="layer-header">
+                            <i class="fa-solid fa-brain layer-icon"></i>
+                            <h3>Layer 4: AI Inference (Neural Network)</h3>
+                        </div>
+                        <p><strong>Model Architecture:</strong> Vision Transformer (ViT).</p>
+                        <p><strong>Specific Model:</strong> dima806/deepfake_vs_real_image_detection (via HuggingFace Transformers).</p>
+                        <p><strong>Role:</strong> Performs the core "Deepfake vs Real" classification.</p>
+                        <div class="tech-tags">
+                            <span>PyTorch</span><span>Transformers</span><span>ViT Base</span><span>Hugging Face</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layer 5 -->
+                <div class="layer-item animate-up delay-2">
+                    <div class="layer-number">05</div>
+                    <div class="layer-content-wrapper">
+                        <div class="layer-header">
+                            <i class="fa-solid fa-waveform-lines layer-icon"></i>
+                            <h3>Layer 5: Audio Processing</h3>
+                        </div>
+                        <p><strong>Modules:</strong> Librosa & Matplotlib.</p>
+                        <p><strong>Role:</strong> Converts audio waveforms into Mel-Spectrograms (visual representations of sound). These images are then passed to the Vision Transformer to detect periodic anomalies common in AI-generated voices.</p>
+                        <div class="tech-tags">
+                            <span>Librosa</span><span>Matplotlib</span><span>SoundFile</span><span>Spectral CNN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 6rem;" class="animate-up">
+                <a href="index.html" class="btn-primary">Try the Demo</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
